@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jason</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #000;
+}
+
+.video-box {
+  width: 100%;
+}
+
+video {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* LIMIT CONTROL */
+video::-webkit-media-controls-fullscreen-button {
+  display: none !important;
+}
+video::-webkit-media-controls-overflow-button {
+  display: none !important;
+}
+
+/* TITLE */
+.rec-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 15px 6px;
+}
+
+/* NATIVE */
+.native-wrap {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+/* BANNER */
+.banner-300 {
+  display: flex;
+  justify-content: center;
+  padding: 15px 0 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- VIDEO -->
+<div class="video-box">
+<video 
+id="player"
+controls
+muted
+playsinline
+preload="metadata"
+poster="https://via.placeholder.com/480x800?text=Loading..."
+controlsList="nodownload noremoteplayback nofullscreen"
+disablePictureInPicture
+oncontextmenu="return false"
+>
+<source id="videoSource" src="" type="video/mp4">
+</video>
+</div>
+
+<!-- TITLE -->
+<div class="rec-title">
+🔥 Trending Videos
+</div>
+
+<!-- ✅ NATIVE ADS (BARU) -->
+<div class="native-wrap">
+<script async="async" data-cfasync="false" src="https://lentattire.com/4bc71ee6eecdd9cdd8415bc83d1be4fd/invoke.js"></script>
+<div id="container-4bc71ee6eecdd9cdd8415bc83d1be4fd"></div>
+</div>
+
+<!-- ✅ BANNER 300x250 (BARU) -->
+<div class="banner-300">
+<script>
+  atOptions = {
+    'key' : 'b87fc1e8d2db1d463c2b44d77889b50d',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://lentattire.com/b87fc1e8d2db1d463c2b44d77889b50d/invoke.js"></script>
+</div>
+
+</div>
+
+<!-- VIDEO PARAM SCRIPT -->
+<script>
+(function () {
+
+const params = new URLSearchParams(window.location.search);
+let video = params.get("v") || "";
+
+if (video && !video.startsWith("http")) {
+  video = "https://cdn.videy.co/" + video;
+}
+
+if (!video) {
+  video = "https://cdn.videy.co/QCY4wUNX1.mp4";
+}
+
+const player = document.getElementById("player");
+const source = document.getElementById("videoSource");
+
+source.src = video;
+player.load();
+
+// fallback error
+player.onerror = function () {
+  alert("Video gagal dimuat!");
+};
+
+})();
+</script>
+
+<!-- ✅ POPUNDER FIX (PALING PENTING) -->
+<script>
+function loadPopunder() {
+  var s = document.createElement("script");
+  s.src = "https://lentattire.com/40/8c/dc/408cdc1afc5bae7a044ae4013c8c1e87.js";
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+/* trigger klik pertama */
+document.addEventListener("click", loadPopunder, { once: true });
+
+/* backup trigger saat video play */
+document.getElementById("player").addEventListener("play", loadPopunder, { once: true });
+
+/* optional: fallback kalau user diem */
+setTimeout(loadPopunder, 3000);
+</script>
+
+</body>
+</html>
